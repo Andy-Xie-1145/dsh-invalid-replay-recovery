@@ -2,7 +2,14 @@
 
 English | [简体中文](README.zh-CN.md)
 
-Target environment: DeepSeek Harness 0.3.0-rc.5 (Web frontend). This is a standalone local plugin that does not modify DSH program files.
+Target environment: DeepSeek Harness 0.3 series (Web frontend). This is a standalone local plugin that does not modify DSH program files.
+
+## Compatibility
+
+- **Verified release:** DSH 0.3.0-rc.5, using Node.js v26.15.1 on Windows. The package currently pins this exact DSH release; other 0.3.x releases are intended targets, not verified supported releases.
+- **DSH 0.2.x is intentionally unsupported.** There is no legacy compatibility layer or downgrade path.
+- The automatic error recovery is scoped to OpenAI Responses, Codex Responses, and Azure OpenAI Responses. It does not assume that Chat Completions or unrelated adapters have native encrypted reasoning replay. The manual and model-switch cutoffs use native DSH session events and do not depend on a particular model name or gateway.
+- The host resolver uses Node's standard module resolution and checks that the session-store module owns the actual Session instance. There are no hard-coded installation directories, model aliases, or project-specific credentials. Linux, macOS, packaged desktop hosts, and other profile configurations have not been tested; the Web frontend is the supported UI target.
 
 ## Installation
 

@@ -2,7 +2,14 @@
 
 [English](README.md) | 简体中文
 
-目标运行环境：DeepSeek Harness 0.3.0-rc.5（Web 前端）。独立本地插件，不修改 DSH 的程序文件。
+目标运行环境：DeepSeek Harness 0.3 系列（Web 前端）。独立本地插件，不修改 DSH 的程序文件。
+
+## 兼容性
+
+- **已实测版本：** Windows 上使用 Node.js v26.15.1 的 DSH 0.3.0-rc.5。当前安装包精确锁定这个 DSH 版本；其他 0.3.x 版本是后续适配目标，尚未验证支持。
+- **明确不支持 DSH 0.2.x。** 不提供旧版兼容层或降级回退方案。
+- 自动错误恢复仅处理 OpenAI Responses、Codex Responses 和 Azure OpenAI Responses，不假定 Chat Completions 或其他适配器具备原生加密推理重放能力。手动及切换模型清理分界依靠 DSH 原生会话事件，不依赖特定模型名称或网关。
+- 宿主解析使用 Node 标准模块解析，并核实 session-store 模块确实拥有当前 Session 实例。不内置安装路径、模型别名或项目专用凭据。Linux、macOS、打包后的桌面宿主及其他 profile 配置未测试；UI 目标为 Web 前端。
 
 ## 安装
 
