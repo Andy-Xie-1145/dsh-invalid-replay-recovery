@@ -1,0 +1,42 @@
+{
+  "name": "dsh-invalid-replay-recovery",
+  "version": "0.1.1",
+  "description": "Clear historical OpenAI Responses replay markers after a matching error, a confirmed session action, or a model switch.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "test.mjs",
+    "native-test.mjs",
+    "client.js",
+    "cutoff-test.mjs",
+    "client-test.mjs",
+    "native-session-test.mjs",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}
