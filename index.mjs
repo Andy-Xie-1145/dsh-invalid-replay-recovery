@@ -1,4 +1,4 @@
-// Standalone DSH 0.3.0-rc.5 plugin. No network/file operations or model tools.
+// Standalone DSH 0.4.0-rc.2 plugin. No network/file operations or model tools.
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { isAbsolute } from 'node:path';
@@ -317,8 +317,8 @@ export function apply(ctx) {
   },{prepend:true});
   // Do not let built-in always-retry replay the same unsanitized failed step
   // immediately after this plugin has exhausted its one recovery or refused a partial response.
-  ctx.on('agent/request-error', (event,next)=>{
-    if (event.signal && exhausted.get(event.signal) === event.provider) {
+  ctx.on('agent/request-finish', (event,next)=>{
+    if (event.reason?.kind === 'error' && event.signal && exhausted.get(event.signal) === event.config?.provider) {
       exhausted.delete(event.signal);
       return Promise.resolve(undefined);
     }

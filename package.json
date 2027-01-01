@@ -1,6 +1,6 @@
 {
   "name": "dsh-invalid-replay-recovery",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Clear historical OpenAI Responses replay markers after a matching error, a confirmed session action, or a model switch.",
   "type": "module",
   "main": "./index.mjs",
@@ -23,7 +23,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": "0.3.0-rc.5"
+    "dsh": "0.4.0-rc.2"
   },
   "dsh": {
     "bundle": {

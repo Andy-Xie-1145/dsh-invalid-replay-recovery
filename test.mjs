@@ -42,6 +42,6 @@ test('synthetic Cordis-shaped recursion and bounded agent retry',async()=>{
  apply({on(name,fn){hooks[name]=fn},effect(){}});
  const signal=new AbortController().signal;const request={...options(),signal};
  const output=await collect(llm.stream(request));assert.equal(calls,2);assert.equal(output.length,1);
- assert.equal(await hooks['agent/request-error']({signal,provider:'openai'},()=>{accepted++;return {kind:'retry'}}),undefined);assert.equal(accepted,0);
- assert.deepEqual(await hooks['agent/request-error']({signal,provider:'openai'},()=>{accepted++;return {kind:'retry'}}),{kind:'retry'});assert.equal(accepted,1);
+ assert.equal(await hooks['agent/request-finish']({signal,config:{provider:'openai'},reason:{kind:'error'}},()=>{accepted++;return {kind:'retry'}}),undefined);assert.equal(accepted,0);
+ assert.deepEqual(await hooks['agent/request-finish']({signal,config:{provider:'openai'},reason:{kind:'error'}},()=>{accepted++;return {kind:'retry'}}),{kind:'retry'});assert.equal(accepted,1);
 });
